@@ -70,43 +70,43 @@ userRoute.get("/", async (req, res) => {
  *         description: Server error
  */
 
-userRoute.post("/register", async (req, res) => {
-  try {
-    const { email, password } = req.body;
+// userRoute.post("/register", async (req, res) => {
+//   try {
+//     const { email, password } = req.body;
 
-    if (!email || !password)
-      return res.status(400).json({ msg: "Email and password required" });
+//     if (!email || !password)
+//       return res.status(400).json({ msg: "Email and password required" });
 
-    const existingUser = await Prisma.user.findUnique({
-      where: {
-        email,
-      },
-    });
+//     const existingUser = await Prisma.user.findUnique({
+//       where: {
+//         email,
+//       },
+//     });
 
-    if (existingUser)
-      return res.status(409).json({ msg: "user already exists" });
+//     if (existingUser)
+//       return res.status(409).json({ msg: "user already exists" });
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+//     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await Prisma.user.create({
-      data: {
-        email,
-        password: hashedPassword,
-      },
-    });
+//     const user = await Prisma.user.create({
+//       data: {
+//         email,
+//         password: hashedPassword,
+//       },
+//     });
 
-    return res.status(201).json({
-      msg: "user successfully created",
-      user: {
-        id: user.id,
-        email: user.email,
-        password: user.password,
-      },
-    });
-  } catch (error) {
-    return res.status(400).json({ msg: error.message });
-  }
-});
+//     return res.status(201).json({
+//       msg: "user successfully created",
+//       user: {
+//         id: user.id,
+//         email: user.email,
+//         password: user.password,
+//       },
+//     });
+//   } catch (error) {
+//     return res.status(400).json({ msg: error.message });
+//   }
+// });
 
 /**
  * @swagger
